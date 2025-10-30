@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BOGO Offer - Interactive</title>
+<style>
+  :root {
+    --pink: #ff7f9c;
+    --light: #fdf9fa;
+    --border: #ddd;
+    --gray: #777;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+  }
+
+  .container {
+    width: 360px;
+    background: #fff;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    border-radius: 8px;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .header::before,
+  .header::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--border);
+    margin: 0 10px;
+  }
+
+  .option {
+    border: 2px solid var(--border);
+    border-radius: 1px;
+    padding: 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.22s ease;
+    background: white;
+  }
+  .option.active {
+    border-color: var(--pink);
+    background: var(--light);
+    transform: scale(1.02);
+  }
+
+  .most-popular {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--pink);
+    color: #fff;
+    padding: 5px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  .option-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .option-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  input[type="radio"] {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--pink);
+    position: relative;
+    cursor: pointer;
+    background: white;
+    box-sizing: border-box;
+  }
+  input[type="radio"]::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--pink);
+    transition: transform 0.12s ease;
+  }
+  input[type="radio"]:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .discount {
+    background: var(--pink);
+    color: #fff;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  .price {
+    font-weight: 700;
+  }
+  .old-price {
+    color: #999;
+    font-size: 13px;
+    margin-left: 6px;
+    text-decoration: line-through;
+  }
+
+  .details {
+    display: none;
+    margin-top: 10px;
+    color: #333;
+    font-size: 14px;
+  }
+  .details.show {
+    display: block;
+  }
+
+  .standard-text {
+    display: block;
+    margin-top: 10px;
+    color: #333;
+    font-size: 14px;
+  }
+
+  /* ✅ Table layout for #, Size, Colour */
+  .table-header {
+    display: grid;
+    grid-template-columns: 63px 2fr 1fr;
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: var(--gray);
+    text-align: right;
+    margin-left: 40px;
+  }
+
+  .sizes {
+    display: grid;
+    grid-template-columns: 50px 1fr 1fr;
+    gap: 8px 10px;
+    align-items: center;
+  }
+
+  .sizes .row {
+    display: contents;
+  }
+
+  .num {
+    font-weight: 600;
+    color: black;
+    text-align: center;
+  }
+
+  select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 13px;
+    width: 50%;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+
+  .free {
+    color: var(--pink);
+    font-weight: 600;
+  }
+  .total {
+    font-weight: 700;
+  }
+
+  .add-to-cart {
+    margin-top: 12px;
+    width: 100%;
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  .line2 {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #111;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">YAY! It's BOGO</div>
+
+  <!-- Box 1 -->
+  <div class="option" data-price="10">
+    <div class="option-header">
+      <div class="option-left">
+        <input type="radio" name="unit" />
+        <div><strong>1 Unit</strong> <span class="discount">10% Off</span></div>
+      </div>
+    </div>
+    <span class="standard-text"><strong>Standard Price</strong></span>
+
+    <div class="details">
+      <div class="table-header"><span>Size</span><span>Colour</span></div>
+      <div class="sizes">
+        <div class="row">
+          <span class="num">#1</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Blue</option></select>
+        </div>
+        <div class="row">
+          <span class="num">#2</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Red</option><option>Green</option><option>Yellow</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="line2"><span class="price">$10.00 USD</span><span class="old-price">$24.00 USD</span></div>
+  </div>
+
+  <!-- Box 2 -->
+  <div class="option" data-price="18">
+    <div class="most-popular">MOST POPULAR</div>
+    <div class="option-header">
+      <div class="option-left">
+        <input type="radio" name="unit" />
+        <div><strong>2 Unit</strong> <span class="discount">20% Off</span></div>
+      </div>
+    </div>
+    <div class="details">
+      <div class="table-header"><span>Size</span><span>Colour</span></div>
+      <div class="sizes">
+        <div class="row">
+          <span class="num">#1</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Blue</option></select>
+        </div>
+        <div class="row">
+          <span class="num">#2</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Red</option><option>Green</option><option>Yellow</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="line2"><span class="price">$18.00 USD</span><span class="old-price">$24.00 USD</span></div>
+  </div>
+
+  <!-- Box 3 -->
+  <div class="option" data-price="24">
+    <div class="option-header">
+      <div class="option-left">
+        <input type="radio" name="unit" />
+        <div><strong>3 Unit</strong> <span class="discount">30% Off</span></div>
+      </div>
+    </div>
+    <div class="details">
+      <div class="table-header"><span>Size</span><span>Colour</span></div>
+      <div class="sizes">
+        <div class="row">
+          <span class="num">#1</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Blue</option></select>
+        </div>
+        <div class="row">
+          <span class="num">#2</span>
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Red</option><option>Green</option><option>Yellow</option></select>
+        </div>
+      </div>
+    </div>
+    <div class="line2"><span class="price">$24.00 USD</span><span class="old-price">$24.00 USD</span></div>
+  </div>
+
+  <div class="footer">
+    <div class="free">Free Delivery</div>
+    <div class="total">Total: <strong id="total-price">$10.00 USD</strong></div>
+  </div>
+  <button class="add-to-cart">+ Add to Cart</button>
+</div>
+
+<script>
+  const options = document.querySelectorAll('.option');
+  const totalPrice = document.getElementById('total-price');
+
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      options.forEach(o => {
+        o.classList.remove('active');
+        const d = o.querySelector('.details');
+        if (d) d.classList.remove('show');
+        const r = o.querySelector('input[type="radio"]');
+        if (r) r.checked = false;
+      });
+
+      option.classList.add('active');
+      const details = option.querySelector('.details');
+      if (details) details.classList.add('show');
+      const radio = option.querySelector('input[type="radio"]');
+      if (radio) radio.checked = true;
+
+      const price = option.getAttribute('data-price');
+      if (price) totalPrice.textContent = `$${price}.00 USD`;
+    });
+  });
+
+  document.querySelectorAll('input[type="radio"]').forEach(r => {
+    r.addEventListener('click', e => {
+      e.stopPropagation();
+      r.closest('.option').click();
+    });
+  });
+</script>
+</body>
+</html>
